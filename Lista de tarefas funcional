@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas - Pedro Henrique</title>
+    <style>
+        body { font-family: Arial; background: #003366; display: flex; justify-content: center; padding-top: 50px; }
+        .box { background: white; padding: 20px; border-radius: 8px; width: 350px; }
+        h2 { text-align: center; color: #003366; }
+        .input-group { display: flex; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; }
+        button { padding: 10px; background: #28a745; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer; }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #f9f9f9; padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .delete { color: red; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Minhas Tarefas</h2>
+        <div class="input-group">
+            <input type="text" id="task" placeholder="Nova tarefa...">
+            <button onclick="add()">Add</button>
+        </div>
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        function add() {
+            let input = document.getElementById('task');
+            if (input.value === "") return;
+            let li = document.createElement("li");
+            li.innerHTML = `${input.value} <span class="delete" onclick="this.parentElement.remove()">X</span>`;
+            document.getElementById('list').appendChild(li);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
